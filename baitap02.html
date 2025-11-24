@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form Đăng ký</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background-color: #ffe6f0;
+  }
+  form {
+    max-width: 400px;
+    margin: auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 5px;
+    box-shadow: 0 0 5px #ccc;
+  }
+  input[type="text"],
+  input[type="email"],
+  input[type="password"] {
+    width: 100%;
+    padding: 8px;
+    margin: 5px 0 15px 0;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+  }
+  button {
+    padding: 10px 20px;
+    background-color: #ff69b4;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #ff1493;
+  }
+  #message {
+    margin-top: 10px;
+    font-weight: bold;
+  }
+  @media (max-width: 500px){
+    form { width: 90%; }
+  }
+</style>
+</head>
+<body>
+
+<h2>Form Đăng ký</h2>
+<form id="registerForm">
+  <label for="name">Tên:</label><br>
+  <input type="text" id="name" name="name" required><br>
+
+  <label for="email">Email:</label><br>
+  <input type="email" id="email" name="email" required><br>
+
+  <label for="password">Mật khẩu:</label><br>
+  <input type="password" id="password" name="password" required><br>
+
+  <label>
+    <input type="checkbox" id="agree" required> Đồng ý điều khoản
+  </label><br><br>
+
+  <button type="submit">Đăng ký</button>
+</form>
+
+<div id="message"></div>
+
+<script>
+const form = document.getElementById('registerForm');
+const message = document.getElementById('message');
+
+form.addEventListener('submit', function(e) {
+  e.preventDefault(); 
+
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+  const agree = document.getElementById('agree').checked;
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  const passRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+
+  if(!emailRegex.test(email)){
+    message.textContent = 'Email không hợp lệ!';
+    message.style.color = 'red';
+    return;
+  }
+
+  if(!passRegex.test(password)){
+    message.textContent = 'Mật khẩu phải ít nhất 8 ký tự, gồm chữ hoa, chữ thường và số!';
+    message.style.color = 'red';
+    return;
+  }
+
+  if(!agree){
+    message.textContent = 'Bạn phải đồng ý điều khoản!';
+    message.style.color = 'red';
+    return;
+  }
+
+  const user = { name, email, password };
+  localStorage.setItem('user', JSON.stringify(user));
+
+  message.textContent = 'Đăng ký thành công!';
+  message.style.color = 'green';
+
+  form.reset();
+});
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trang Chủ - 707-MSSV</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #ffd9e8;
+      text-align: center; 
+
+      color: #333;
+    }
+
+    header {
+      background-color: #ffb6c1;
+      padding: 10px 0;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .navbar .logo {
+      font-weight: bold;
+      font-size: 20px;
+      margin-bottom: 5px;
+    }
+
+    .nav-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 5px;
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .nav-links li a:hover {
+      background-color: #ff69b4;
+      transform: scale(1.05);
+    }
+
+    main {
+      padding: 30px 15px;
+    }
+
+    .hero h1 {
+      font-size: 28px;
+      margin-bottom: 10px;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    .hero p {
+      font-size: 16px;
+      margin-bottom: 5px;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .features {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .feature-card {
+      background-color: #ffe6f0;
+      border-radius: 10px;
+      padding: 20px;
+      width: 250px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    }
+
+    .feature-card h2 {
+      margin-bottom: 10px;
+      color: #ff69b4;
+    }
+
+    .feature-card a {
+      text-decoration: none;
+      color: #fff;
+      background-color: #ff69b4;
+      padding: 5px 10px;
+      border-radius: 5px;
+      transition: background 0.3s;
+    }
+
+    .feature-card a:hover {
+      background-color: #ff1493;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 10px;
+      background-color: #ffb6c1;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <div class="logo">707-231A010159</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Trang Chủ</a></li>
+        <li><a href="baitap01.html">Bài tập 1</a></li>
+        <li><a href="baitap02.html">Bài tập 2</a></li>
+        <li><a href="baitap03.html">Bài tập 3</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Chào mừng đến với website 707-231A010159</h1>
+      <p>Trang web này chứa các bài thi cuối kỳ HTML, CSS và JavaScript.</p>
+      <p>Hãy chọn bài tập từ menu để bắt đầu.</p>
+    </section>
+
+    <section class="features">
+      <div class="feature-card">
+        <h2>Bài tập 1</h2>
+        <p>Danh sách sản phẩm + chức năng tìm kiếm.</p>
+        <a href="baitap01.html">Xem chi tiết</a>
+      </div>
+      <div class="feature-card">
+        <h2>Bài tập 2</h2>
+        <p>Form đăng ký người dùng với validate JS.</p>
+        <a href="baitap02.html">Xem chi tiết</a>
+      </div>
+      <div class="feature-card">
+        <h2>Bài tập 3</h2>
+        <p>Đồng hồ đếm ngược 10 phút với animation.</p>
+        <a href="baitap03.html">Xem chi tiết</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 707-231A010159 | Designed by Phạm Thị Thảo Uyên</p>
+  </footer>
+
+</body>
+</html>
